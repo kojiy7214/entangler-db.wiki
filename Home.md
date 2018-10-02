@@ -1,6 +1,13 @@
 ![entangler-db logo](https://github.com/kojiy7214/entangler-db/wiki/image/logo_s.png)
 #### pure javascript realtime distributable oo-db for Node.js
 
+## Tiny, Ultra Fast and Flexible
+"entangler-db" gives you a flexible way to store your objects by its nature,
+and it has a tiny foot print, so you can embed into your applications.
+Tiny also means it consumes very small storage, compared to its competitors.
+And the query works ultra fast.
+Check out the comparison to other database products.
+
 ## Quick Start
 Using entangler-db is as easy as using other npm modules. Install it and import
 it.
@@ -74,6 +81,9 @@ when you query "entagler-db".
 
 ### Using Tags to Organize Your "documents"
 Yet it gives you a way to organize your "documents" with tags.
-Tags work like virtual table.  
+Tags work like virtual table.  You can limit your query to specific tag and join
+tags.
+If you want to organize your "documents" according to its class, you can do it
+instantly by extending your class based on TaggedDocument.
 
 ![tags description](https://github.com/kojiy7214/entangler-db/wiki/image/tags.png)
