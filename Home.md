@@ -23,6 +23,10 @@ class MyDocumentClass extends Document{
     this.a = "A";
     this.b = "B";
   }
+
+  hello(){
+    console.log("My first Document class!")
+  }
 }
 ```
 Extending your class based on Document class, gives serializable and distributable
@@ -38,4 +42,38 @@ and servers, and sync them automatically.
 ![realtime description](https://github.com/kojiy7214/entangler-db/wiki/image/realtime.png)
 
 
-##   
+## What is OO-DB?
+While "entagler-db" is based on NoSql principle, like Mongo DB, it is also an
+"Object Oriented DB".
+"entagler-db" stores not only data, but class information as well. You can store
+objects as it is, and restore it back as original class-based object.
+
+```
+// Creating objects as "documents", then it will be automatically inserted into
+// "entangler-db"
+let my_document_object = new MyDocumentClass();
+
+// Save global ID so you can claim your object back
+let my_global_id = my_document_object.gid;
+
+// Now get your object back
+let claimed_my_document = entagler.get(my_global_id);
+
+// Your object is back in life
+claimed_my_document.hello();  // > My first Document class!
+```
+
+## Understanding How "entagler-db" Stores "documents"
+### Basic Structure
+"entangler-db" stores documents in flat structure, it is like storing every
+"documents" in one-big-table.  So you never have to mind "which collection?"
+when you query "entagler-db".
+
+![flat description](https://github.com/kojiy7214/entangler-db/wiki/image/flat.png)
+
+
+### Using Tags to Organize Your "documents"
+Yet it gives you a way to organize your "documents" with tags.
+Tags work like virtual table.  
+
+![tags description](https://github.com/kojiy7214/entangler-db/wiki/image/tags.png)
